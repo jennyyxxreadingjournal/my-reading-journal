@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Reading Journal</title>
+<style>
+:root { --ink:#242321; --muted:#77736d; --paper:#f8f6f0; --line:#dedbd2; }
+* { box-sizing:border-box; }
+body {
+  margin:0; color:var(--ink); background:var(--paper);
+  font-family:Georgia, "Times New Roman", serif;
+  background-image: radial-gradient(#d8d2c7 0.55px, transparent 0.55px);
+  background-size:9px 9px;
+}
+main { width:min(720px, 100%); margin:auto; padding:24px 18px 42px; }
+header { text-align:center; padding:12px 8px 20px; }
+.kicker { font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); }
+h1 { font-size:clamp(29px,7vw,43px); font-weight:normal; font-style:italic; margin:9px 0 5px; letter-spacing:-1px; }
+.flourish { font-size:22px; letter-spacing:7px; color:#68645d; margin:8px 0; }
+.subtitle { font-size:13px; font-style:italic; color:var(--muted); }
+.paper {
+  position:relative; background:rgba(255,255,255,.82); border:1px solid #d8d4ca;
+  padding:22px 19px 24px; margin:15px 0 22px;
+  box-shadow:2px 3px 0 rgba(50,45,38,.06);
+}
+.paper:before, .paper:after { content:""; position:absolute; width:44px; height:1px; background:#bcb7ad; top:12px; }
+.paper:before { left:14px; transform:rotate(-5deg); }
+.paper:after { right:14px; transform:rotate(5deg); }
+.section-title { text-align:center; font-size:20px; font-style:italic; font-weight:normal; margin:2px 0 17px; }
+.section-title span { font-size:14px; color:var(--muted); padding:0 7px; }
+label { display:block; font-size:13px; font-style:italic; margin:13px 0 6px; }
+input, select, textarea {
+  width:100%; border:1px solid #d7d2c8; border-radius:0; padding:11px 10px;
+  background:#fffefa; color:var(--ink); font:15px Georgia,serif;
+}
+textarea { min-height:100px; resize:vertical; line-height:1.5; }
+input:focus, select:focus, textarea:focus { outline:1px solid #8a857b; }
+button {
+  font:italic 15px Georgia,serif; color:var(--ink); background:#f1eee7;
+  border:1px solid #c9c4b9; padding:10px 17px; cursor:pointer;
+}
+button:active { background:#e5e1d8; }
+.save { display:block; margin:18px auto 0; min-width:190px; }
+.book { border-top:1px solid var(--line); padding:15px 2px 13px; }
+.book:first-child { border-top:0; }
+.book h3 { font-size:18px; font-weight:normal; font-style:italic; margin:0 0 4px; }
+.byline { color:var(--muted); font-size:13px; }
+.rating { letter-spacing:2px; margin:8px 0 3px; font-size:17px; }
+.spice { font-size:13px; color:#5f5b54; }
+.review { white-space:pre-wrap; font-size:14px; line-height:1.55; margin:9px 0 0; }
+.actions { display:flex; gap:8px; margin-top:11px; }
+.actions button { font-size:12px; padding:6px 11px; }
+.empty { text-align:center; color:var(--muted); font-size:14px; font-style:italic; padding:14px 0 4px; }
+.bottom { text-align:center; color:var(--muted); font-size:17px; letter-spacing:8px; padding:4px 0 0; }
+@media (min-width:600px) { main { padding-top:34px; } .paper { padding:25px 30px 28px; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker">little notes · lovely stories</div>
+  <h1>My Reading Journal</h1>
+  <div class="flourish">୨୧　♡　❀　♡　୨୧</div>
+  <div class="subtitle">A little place for the stories I keep</div>
+</header>
+
+<section class="paper">
+  <h2 class="section-title"><span>❧</span> Ein Buch festhalten <span>❧</span></h2>
+  <form id="bookForm">
+    <label for="title">Buchtitel</label>
+    <input id="title" required placeholder="Wie hieß das Buch?">
+    <label for="author">Autor/in</label>
+    <input id="author" placeholder="Name der Autorin oder des Autors">
+    <label for="rating">Meine Bewertung</label>
+    <select id="rating">
+      <option value="5">★★★★★ – geliebt</option>
+      <option value="4">★★★★☆ – richtig gut</option>
+      <option value="3">★★★☆☆ – ganz schön</option>
+      <option value="2">★★☆☆☆ – eher nicht meins</option>
+      <option value="1">★☆☆☆☆ – leider nicht</option>
+    </select>
+    <label for="spice">Spice-Level</label>
+    <select id="spice">
+      <option value="0">♡ 0 – gar nicht</option>
+      <option value="1">🌶 1 – ein Hauch</option>
+      <option value="2">🌶🌶 2 – etwas</option>
+      <option value="3">🌶🌶🌶 3 – spicy</option>
+      <option value="4">🌶🌶🌶🌶 4 – ziemlich spicy</option>
+      <option value="5">🌶🌶🌶🌶🌶 5 – sehr spicy</option>
+    </select>
+    <label for="review">Meine Gedanken zum Buch</label>
+    <textarea id="review" placeholder="Was mochte ich? Was bleibt mir in Erinnerung?"></textarea>
+    <button class="save" type="submit" id="saveButton">♡　Buch speichern　♡</button>
+  </form>
+</section>
+
+<section class="paper">
+  <h2 class="section-title"><span>✧</span> Meine Bücher <span>✧</span></h2>
+  <div id="books"><p class="empty">Hier erscheinen deine gelesenen Geschichten. ♡</p></div>
+</section>
+<div class="bottom">❀　♡　୨୧　♡　❀</div>
+</main>
+<script>
+const KEY = "myReadingJournalSimpleV2";
+let books = [];
+let editingId = null;
+const form = document.getElementById("bookForm");
+const list = document.getElementById("books");
+function load() {
+  try { books = JSON.parse(localStorage.getItem(KEY) || "[]"); }
+  catch(e) { books = []; }
+  render();
+}
+function save() { localStorage.setItem(KEY, JSON.stringify(books)); render(); }
+function render() {
+  if (!books.length) {
+    list.innerHTML = '<p class="empty">Hier erscheinen deine gelesenen Geschichten. ♡</p>';
+    return;
+  }
+  list.innerHTML = "";
+  books.forEach(book => {
+    const item = document.createElement("article");
+    item.className = "book";
+    const stars = "★".repeat(book.rating) + "☆".repeat(5-book.rating);
+    const peppers = book.spice == 0 ? "♡ kein Spice" : "🌶".repeat(book.spice);
+    item.innerHTML = `<h3></h3><div class="byline"></div><div class="rating">${stars}</div><div class="spice">${peppers}</div><p class="review"></p><div class="actions"><button type="button" data-edit="${book.id}">Bearbeiten</button><button type="button" data-delete="${book.id}">Löschen</button></div>`;
+    item.querySelector("h3").textContent = book.title;
+    item.querySelector(".byline").textContent = book.author || "";
+    item.querySelector(".review").textContent = book.review || "";
+    list.appendChild(item);
+  });
+}
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const entry = {
+    id: editingId || String(Date.now()),
+    title: document.getElementById("title").value.trim(),
+    author: document.getElementById("author").value.trim(),
+    rating: Number(document.getElementById("rating").value),
+    spice: Number(document.getElementById("spice").value),
+    review: document.getElementById("review").value.trim()
+  };
+  if (editingId) {
+    books = books.map(b => b.id === editingId ? entry : b);
+    editingId = null;
+    document.getElementById("saveButton").textContent = "♡　Buch speichern　♡";
+  } else books.unshift(entry);
+  form.reset();
+  document.getElementById("rating").value = "5";
+  document.getElementById("spice").value = "0";
+  save();
+});
+list.addEventListener("click", e => {
+  const edit = e.target.dataset.edit;
+  const del = e.target.dataset.delete;
+  if (edit) {
+    const b = books.find(x => x.id === edit);
+    if (!b) return;
+    editingId = edit;
+    document.getElementById("title").value = b.title;
+    document.getElementById("author").value = b.author;
+    document.getElementById("rating").value = b.rating;
+    document.getElementById("spice").value = b.spice;
+    document.getElementById("review").value = b.review;
+    document.getElementById("saveButton").textContent = "♡　Änderungen speichern　♡";
+    window.scrollTo(0,0);
+  }
+  if (del && confirm("Dieses Buch wirklich löschen?")) {
+    books = books.filter(x => x.id !== del);
+    if (editingId === del) { editingId = null; form.reset(); }
+    save();
+  }
+});
+load();
+</script>
+</body>
+</html>
